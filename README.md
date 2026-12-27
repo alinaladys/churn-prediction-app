@@ -1,24 +1,4 @@
-"""
-Скрипт для генерации README.md
-Запуск: python make_readme.py [--surname Фамилия] [--group Группа]
-"""
-import os
-import sys
-import argparse
-from pathlib import Path
-
-parser = argparse.ArgumentParser()
-parser.add_argument('--surname', default='[Фамилия]')
-parser.add_argument('--group', default='[XXX]')
-parser.add_argument('--email', default='[ваш.email@innopolis.ru]')
-parser.add_argument('--video_url', default='[ссылка на видео]')
-parser.add_argument('--output', default='README.md')
-args = parser.parse_args()
-
-# Символ блока кода markdown
-CB = '```'
-
-README = f"""# 🤖 AI-система для e-commerce: Прогноз оттока и категоризация товаров
+AI-система для e-commerce: Прогноз оттока и категоризация товаров
 
 Веб-приложение на Streamlit, объединяющее две ML-модели для решения управленческих задач мобильного приложения интернет-магазина.
 
@@ -326,14 +306,3 @@ docker stop churn-app && docker rm churn-app
 **Дата последнего обновления:** декабрь 2026 г.
 """
 
-# Запись файла
-output_path = Path(args.output)
-if output_path.exists():
-    response = input(f"Файл {output_path} уже существует. Перезаписать? (y/n): ")
-    if response.lower() != 'y':
-        print("❌ Отменено.")
-        sys.exit(0)
-
-output_path.write_text(README, encoding='utf-8')
-print(f"✅ README.md создан: {output_path.resolve()}")
-print(f"📏 Размер: {output_path.stat().st_size / 1024:.1f} КБ")
